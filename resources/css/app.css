@@ -5,139 +5,525 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
-@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   GOOGLE FONTS
+   Add this to your <head> in app.blade.php if not already set
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+   ============================================================ */
+
+
+/* ============================================================
+   @THEME — Design Tokens
+   Generates all Tailwind utilities:
+   bg-ink, text-parch, font-display, shadow-amber, animate-fade-up …
+   ============================================================ */
+
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
 
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    /* ── Colors ───────────────────────────────────────────── */
+    --color-ink:      #0E0D0B;
+    --color-parch:    #F5F0E8;
+    --color-amber:    #C8873A;
+    --color-ember:    #E85D3A;
+    --color-sage:     #4A7C6A;
+    --color-dust:     #8C8075;
+    --color-panel:    #141210;
+    --color-card:     #1A1815;
 
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
+    /* ── Typography ───────────────────────────────────────── */
+    --font-display:   "Playfair Display", serif;
+    --font-body:      "DM Sans", sans-serif;
+    --font-mono:      "DM Mono", "Fira Code", monospace;
 
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
+    /* ── Box Shadows ──────────────────────────────────────── */
+    --shadow-amber:   0 8px 28px rgba(200, 135, 58, 0.28);
+    --shadow-book:    0 20px 40px rgba(0, 0, 0, 0.5);
 
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
+    /* ── Animations (shorthand → references keyframes below) ─ */
+    --animate-fade-up:    fadeUp 0.7s ease both;
+    --animate-fade-up-2:  fadeUp 0.7s ease 0.1s both;
+    --animate-fade-up-3:  fadeUp 0.7s ease 0.2s both;
+    --animate-fade-up-4:  fadeUp 0.7s ease 0.3s both;
+    --animate-fade-up-5:  fadeUp 0.7s ease 0.45s both;
+    --animate-fade-up-6:  fadeUp 0.7s ease 0.6s both;
 
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
+    --animate-rise-1:     riseUp 0.55s ease 0.30s both;
+    --animate-rise-2:     riseUp 0.55s ease 0.45s both;
+    --animate-rise-3:     riseUp 0.55s ease 0.60s both;
+    --animate-rise-4:     riseUp 0.55s ease 0.75s both;
+    --animate-rise-5:     riseUp 0.55s ease 0.90s both;
 
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
-
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
+    --animate-pulse-dot:  pulseDot 2s ease-in-out infinite;
+    --animate-spin-slow:  spin 8s linear infinite;
+    --animate-trait-fill: traitFill 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+
+/* ============================================================
+   KEYFRAMES
+   Must live outside @theme — referenced by --animate-* above
+   ============================================================ */
+
+/* Page load reveal */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+/* Book spine rise (login panel) */
+@keyframes riseUp {
+    from { opacity: 0; transform: rotate(180deg) translateY(22px); }
+    to   { opacity: 1; transform: rotate(180deg) translateY(0); }
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
+/* Status pulse dot */
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+}
 
-    body {
-        @apply bg-background text-foreground;
-    }
+/* Share card shimmer */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Trait bar fill on load */
+@keyframes traitFill {
+    from { width: 0%; }
+}
+
+
+/* ============================================================
+   BASE — Global resets & body defaults
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: #0E0D0B;
+    font-family: "DM Sans", sans-serif;
+    color: #F5F0E8;
+    min-height: 100vh;
+}
+
+input:focus {
+    outline: none;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #0E0D0B; }
+::-webkit-scrollbar-thumb { background: #C8873A; border-radius: 3px; }
+
+
+/* ============================================================
+   NOISE / GRAIN OVERLAYS
+   Two variants — subtle (main app) and stronger (login)
+   ============================================================ */
+
+/* Main app — lighter noise on ::before */
+.noise-overlay::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+}
+
+/* Login page — slightly denser grain on ::after */
+.noise-overlay-dense::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    opacity: 0.40;
+}
+
+
+/* ============================================================
+   ARCHETYPE RING
+   Conic gradient identity ring used in nav, login, share card
+   ============================================================ */
+
+.archetype-ring {
+    background: conic-gradient(
+        #C8873A 0%  35%,
+        #4A7C6A 35% 58%,
+        #E85D3A 58% 74%,
+        #8C8075 74% 100%
+    );
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.archetype-inner {
+    background: #0E0D0B;
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+/* Standard recommendation / content card */
+.rec-card {
+    background: linear-gradient(135deg, #1A1815 0%, #141210 100%);
+    border: 1px solid rgba(200, 135, 58, 0.15);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.rec-card:hover {
+    border-color: rgba(200, 135, 58, 0.45);
+    transform: translateY(-3px);
+}
+
+/* Book card — lift on hover */
+.book-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Share / identity card with rotating shimmer */
+.share-card {
+    background: linear-gradient(135deg, #1C1108 0%, #0E0D0B 50%, #12100A 100%);
+    border: 1px solid rgba(200, 135, 58, 0.30);
+    position: relative;
+    overflow: hidden;
+}
+.share-card::after {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent 270deg, rgba(200, 135, 58, 0.05) 360deg);
+    animation: spin 8s linear infinite;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   TRAIT BARS
+   ============================================================ */
+
+.trait-fill {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #C8873A, #E85D3A);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trait-fill-muted {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #5a554e, #6b6560);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ============================================================
+   CONFIDENCE PILLS
+   ============================================================ */
+
+.confidence-high {
+    background: rgba(74, 124, 106, 0.20);
+    color: #6BB89A;
+    border: 1px solid rgba(74, 124, 106, 0.30);
+}
+
+.confidence-medium {
+    background: rgba(200, 135, 58, 0.20);
+    color: #D4973F;
+    border: 1px solid rgba(200, 135, 58, 0.30);
+}
+
+
+/* ============================================================
+   TAG PILLS
+   ============================================================ */
+
+.tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+/* ============================================================
+   FORM FIELDS (main app — book input, reviews)
+   ============================================================ */
+
+.field {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #F5F0E8;
+    transition: border-color 0.2s ease;
+}
+.field:focus {
+    outline: none;
+    border-color: #C8873A;
+}
+.field::placeholder {
+    color: #5a554e;
+}
+
+
+/* ============================================================
+   STAR RATING
+   ============================================================ */
+
+.stars span {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+.stars span.lit {
+    color: #C8873A;
+}
+
+
+/* ============================================================
+   NAVIGATION TABS
+   ============================================================ */
+
+.tab-btn {
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tab-btn.active {
+    border-color: #C8873A;
+    color: #C8873A;
+}
+
+
+/* ============================================================
+   PULSE DOT (active status indicator)
+   ============================================================ */
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4A7C6A;
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+
+.divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(200, 135, 58, 0.25),
+        transparent
+    );
+}
+
+
+/* ============================================================
+   LOGIN PAGE — SPECIFIC COMPONENTS
+   ============================================================ */
+
+/* Vertical book spines (left editorial panel) */
+.spine {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    border-radius: 3px 7px 7px 3px;
+}
+
+/* Ambient radial glow blob behind spines */
+.glow-blob {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(
+        ellipse,
+        rgba(200, 135, 58, 0.07) 0%,
+        transparent 68%
+    );
+    top: 50%;
+    left: 42%;
+    transform: translate(-50%, -55%);
+    pointer-events: none;
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+
+.status-read {
+    background: rgba(74, 124, 106, 0.18);
+    color: #6BB89A;
+    border: 1px solid rgba(74, 124, 106, 0.25);
+}
+
+.status-reading {
+    background: rgba(200, 135, 58, 0.18);
+    color: #D4973F;
+    border: 1px solid rgba(200, 135, 58, 0.25);
+}
+
+.status-dnf {
+    background: rgba(232, 93, 58, 0.15);
+    color: #E88060;
+    border: 1px solid rgba(232, 93, 58, 0.20);
+}
+
+.status-wishlist {
+    background: rgba(140, 128, 117, 0.15);
+    color: #A09080;
+    border: 1px solid rgba(140, 128, 117, 0.20);
+}
+
+
+/* ============================================================
+   FILTER BUTTONS (My Books status filter row)
+   ============================================================ */
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    transition: all 0.2s;
+}
+.filter-btn:hover {
+    border-color: rgba(200, 135, 58, 0.35);
+    color: #C8873A;
+}
+.filter-btn.active {
+    background: rgba(200, 135, 58, 0.15);
+    border-color: rgba(200, 135, 58, 0.40);
+    color: #C8873A;
+}
+
+
+/* ============================================================
+   VIEW TOGGLE (Grid / List)
+   ============================================================ */
+
+.view-btn {
+    transition: all 0.2s;
+}
+.view-btn.active {
+    background: rgba(200, 135, 58, 0.2);
+    color: #C8873A;
+}
+
+
+/* ============================================================
+   MODAL BACKDROP
+   ============================================================ */
+
+.modal-backdrop {
+    background: rgba(10, 9, 8, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+
+/* ============================================================
+   TRAIT FILL — MUTED VARIANT
+   (already have .trait-fill — this is the low-score grey version)
+   ============================================================ */
+
+.trait-fill-muted {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #5a554e, #6b6560);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ============================================================
+   EMPTY STATE FLOAT ANIMATION (My Books empty state)
+   ============================================================ */
+
+.empty-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+
+/* ============================================================
+   PROGRESS RING (Reading Goal SVG circle)
+   ============================================================ */
+
+.progress-ring-circle {
+    transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+
+/* ============================================================
+   AI BADGE (Profile sections — "AI Generated" / "AI Scored")
+   ============================================================ */
+
+.ai-badge {
+    background: rgba(74, 124, 106, 0.15);
+    border: 1px solid rgba(74, 124, 106, 0.25);
+    color: #6BB89A;
+}
+
+
+/* ============================================================
+   NULL / EMPTY FIELD CHIP (Profile completeness placeholders)
+   ============================================================ */
+
+.null-chip {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    color: #5A5248;
+}
+
+
+/* ============================================================
+   MOOD SWATCH TOOLTIP (Mood Palette hex labels on hover)
+   ============================================================ */
+
+.mood-swatch {
+    position: relative;
+    cursor: default;
+}
+.mood-swatch:hover .mood-label {
+    opacity: 1;
+}
+.mood-label {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1A1815;
+    border: 1px solid rgba(200, 135, 58, 0.25);
+    color: #F5F0E8;
+    font-size: 10px;
+    font-family: monospace;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Readers\ReaderBookController;
 use App\Http\Controllers\Readers\ReaderProfileController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
@@ -11,7 +12,8 @@ Route::inertia('/', 'welcome', [
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 
-    Route::get('profile', ReaderProfileController::class)->name('readers.profile');
+    Route::get('profile', ReaderProfileController::class)->name('readers.profile.index');
+    Route::get('mybooks', [ReaderBookController::class, 'index'])->name('readers.books.index');
 
 });
 

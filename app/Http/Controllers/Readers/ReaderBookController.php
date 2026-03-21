@@ -37,7 +37,7 @@ class ReaderBookController extends Controller
             $query->orderBy($sortBy, $sortDirection);
         })->paginate(12);
 
-        return Inertia::render('mybooks/index');
+        return Inertia::render('mybooks/index', compact('userBooks'));
 
     }
 }

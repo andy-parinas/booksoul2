@@ -54,3 +54,48 @@ export interface ReadingProfile {
     updated_at: string;
 }
 
+
+export interface UserBook {
+    id: number;
+    title: string;
+    author: string;
+    cover_url: string;
+    pivot: {
+        status: string;
+        rating: number | null;
+    };
+    genres?: { name: string }[];
+}
+
+
+export interface PaginationLink {
+    url: string | null;
+    label: string;
+    page: number | null;
+    active: boolean;
+}
+
+export interface PageMetaLink {
+    url: string | null;
+    label: string;
+    page: number | null;
+    active: boolean;
+}
+
+export interface Paginated<TItem> {
+    data: TItem[];
+    current_page: number;
+    first_page_url: string;
+    from: number | null;
+    last_page: number;
+    last_page_url: string;
+    next_page_url: string | null;
+    prev_page_url: string | null;
+    path: string;
+    per_page: number;
+    to: number | null;
+    total: number;
+    links: PageMetaLink[];
+}
+
+export type PaginatedUserBooks = Paginated<UserBook>;

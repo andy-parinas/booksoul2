@@ -11,13 +11,13 @@ class ReaderBookController extends Controller
 {
     public function index(Request $request)
     {
-        $search = '';
-        $sortValue = 'title|asc';
-        $status = 'all';
+        $search = $request->search ?? '';
+        $sort = $request->sortValue ?? 'title|asc';
+        $status = $request->status ?? 'all';
 
         $pivotFields = ['rating', 'status', 'created_at'];
 
-        [$sortBy, $sortDirection] = explode('|', $sortValue);
+        [$sortBy, $sortDirection] = explode('|', $sort);
 
         $userBooks = Auth::user()->books()->withPivot([
             'status', 'rating',
@@ -37,7 +37,10 @@ class ReaderBookController extends Controller
             $query->orderBy($sortBy, $sortDirection);
         })->paginate(12);
 
-        return Inertia::render('mybooks/index', compact('userBooks'));
+        return Inertia::render('mybooks/index', [
+            'userBooks' => $userBooks,
+            'filters' => $request->only(['search', 'status', 'sort']),
+        ]);
 
     }
 }

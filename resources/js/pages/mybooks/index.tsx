@@ -1,4 +1,5 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import Pagination from '@/components/app/pagination';
 import AppLayout from '@/layouts/app-layout';
 import BookGrid from '@/pages/mybooks/components/book-grid';
 import LibrarySearch from '@/pages/mybooks/components/library-search';
@@ -7,21 +8,36 @@ import ReadingGoalBanner from '@/pages/mybooks/components/reading-goal-banner';
 import SortSelect from '@/pages/mybooks/components/sort-select';
 import StatusFilters from '@/pages/mybooks/components/status-filter';
 import ViewToggle from '@/pages/mybooks/components/view-toggle';
-import type { Paginated, PaginatedUserBooks, UserBook } from '@/types';
-import Pagination from '@/components/app/pagination';
+import type {PaginatedUserBooks } from '@/types';
+import { router } from '@inertiajs/react';
+import readers from '@/routes/readers';
 
 
 interface Props {
-    userBooks: PaginatedUserBooks
+    userBooks: PaginatedUserBooks,
+    filters: {
+        search?: string;
+        status?: string;
+        sort?: string;
+    };
 }
 
-export default function MyBooks({ userBooks }: Props) {
-    console.log(userBooks);
+export default function MyBooks({ userBooks, filters }: Props) {
+
+    const [viewType, setViewType] = useState<'grid' | 'list'>('grid');
+
+    const applyFilter = useCallback((params: Record<string, string>) => {
+        router.get(
+            readers.books.index(),
+            { ...filters, ...params },
+            { preserveState: true, replace: true }
+        );
+    }, [filters]);
+
 
     const handleSearch = useCallback((value: string) => {
-        console.log(value);
-        // router.get(route("mybooks"), { search: value }, { preserveState: true });
-    }, []);
+        applyFilter({ search: value });
+    }, [applyFilter]);
 
     const handleStatusChange = (status: string) => {
         console.log(status);

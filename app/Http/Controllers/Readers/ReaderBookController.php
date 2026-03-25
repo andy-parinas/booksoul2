@@ -43,4 +43,14 @@ class ReaderBookController extends Controller
         ]);
 
     }
+
+    public function destroy($id)
+    {
+        $user = Auth::user();
+
+        // detach the pivot record between user and book
+        $user->books()->detach($id);
+
+        return response()->json(['success' => true]);
+    }
 }

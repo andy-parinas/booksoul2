@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('profile', ReaderProfileController::class)->name('readers.profile.index');
     Route::get('mybooks', [ReaderBookController::class, 'index'])->name('readers.books.index');
+    Route::delete('mybooks/{id}', [ReaderBookController::class, 'destroy'])->name('readers.books.destroy');
 
 });
 

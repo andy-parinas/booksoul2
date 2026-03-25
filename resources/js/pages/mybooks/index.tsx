@@ -1,3 +1,4 @@
+import { router } from '@inertiajs/react';
 import { useCallback, useState } from 'react';
 import Pagination from '@/components/app/pagination';
 import AppLayout from '@/layouts/app-layout';
@@ -8,13 +9,13 @@ import ReadingGoalBanner from '@/pages/mybooks/components/reading-goal-banner';
 import SortSelect from '@/pages/mybooks/components/sort-select';
 import StatusFilters from '@/pages/mybooks/components/status-filter';
 import ViewToggle from '@/pages/mybooks/components/view-toggle';
-import type {PaginatedUserBooks } from '@/types';
-import { router } from '@inertiajs/react';
 import readers from '@/routes/readers';
-
+import BookDrawer from '@/pages/mybooks/components/book-drawer';
+import ConfirmModal from '@/components/confirm-modal';
+import type { PaginatedUserBooks, UserBook } from '@/types';
 
 interface Props {
-    userBooks: PaginatedUserBooks,
+    userBooks: PaginatedUserBooks;
     filters: {
         search?: string;
         status?: string;
@@ -23,21 +24,28 @@ interface Props {
 }
 
 export default function MyBooks({ userBooks, filters }: Props) {
-
     const [viewType, setViewType] = useState<'grid' | 'list'>('grid');
+    const [selectedBook, setSelectedBook] = useState<UserBook | null>(null);
+    const [localBooks, setLocalBooks] = useState<UserBook[]>(userBooks.data ?? []);
+    const [removePendingId, setRemovePendingId] = useState<number | null>(null);
 
-    const applyFilter = useCallback((params: Record<string, string>) => {
-        router.get(
-            readers.books.index(),
-            { ...filters, ...params },
-            { preserveState: true, replace: true }
-        );
-    }, [filters]);
+    const applyFilter = useCallback(
+        (params: Record<string, string>) => {
+            router.get(
+                readers.books.index(),
+                { ...filters, ...params },
+                { preserveState: true, replace: true },
+            );
+        },
+        [filters],
+    );
 
-
-    const handleSearch = useCallback((value: string) => {
-        applyFilter({ search: value });
-    }, [applyFilter]);
+    const handleSearch = useCallback(
+        (value: string) => {
+            applyFilter({ search: value });
+        },
+        [applyFilter],
+    );
 
     const handleStatusChange = (status: string) => {
         console.log(status);
@@ -48,8 +56,33 @@ export default function MyBooks({ userBooks, filters }: Props) {
     };
 
     const handleViewTypeChange = (view: string) => {
-        console.log(view);
+        setViewType(view as 'grid' | 'list');
     };
+
+    const openDrawer = (book: UserBook) => setSelectedBook(book);
+    const closeDrawer = () => setSelectedBook(null);
+
+    // optimistic remove: remove immediately from UI, then call backend
+    // request removal (shows confirmation)
+    const handleRemoveRequest = (bookId: number) => {
+        setRemovePendingId(bookId);
+    };
+
+    const confirmRemove = (bookId: number) => {
+        // optimistic UI update
+        setLocalBooks((prev) => prev.filter((b) => b.id !== bookId));
+        setSelectedBook(null);
+        setRemovePendingId(null);
+
+        router.delete(readers.books.destroy(bookId), {
+            onError: () => {
+                // revert if error
+                setLocalBooks(userBooks.data ?? []);
+            },
+        });
+    };
+
+    const cancelRemove = () => setRemovePendingId(null);
 
     return (
         <AppLayout>
@@ -94,12 +127,23 @@ export default function MyBooks({ userBooks, filters }: Props) {
                 </div>
 
                 {/*listing*/}
-                <div className='mt-4'>
-                    <BookGrid books={userBooks.data} onOpen={() => console.log('open')} />
+                <div className="mt-4">
+                    <BookGrid books={localBooks} onOpen={openDrawer} />
                 </div>
                 {/*pagination*/}
 
                 <Pagination data={userBooks} />
+
+                <BookDrawer book={selectedBook} onClose={closeDrawer} onRemoveRequest={handleRemoveRequest} />
+
+                <ConfirmModal
+                    open={removePendingId !== null}
+                    title="Remove book"
+                    message="Remove this book from your library? This cannot be undone."
+                    confirmLabel="Remove"
+                    onConfirm={() => removePendingId && confirmRemove(removePendingId)}
+                    onCancel={cancelRemove}
+                />
             </main>
         </AppLayout>
     );

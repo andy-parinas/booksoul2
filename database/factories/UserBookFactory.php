@@ -4,10 +4,11 @@ namespace Database\Factories;
 
 use App\Models\Book;
 use App\Models\User;
+use App\Models\UserBook;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\UserBook>
+ * @extends Factory<UserBook>
  */
 class UserBookFactory extends Factory
 {
@@ -18,7 +19,7 @@ class UserBookFactory extends Factory
      */
     public function definition(): array
     {
-        $status = $this->faker->randomElement(['read','reading','dnf','wishlist']);
+        $status = $this->faker->randomElement(['read', 'reading', 'dnf', 'wishlist']);
 
         $started = $this->faker->optional(0.75)->dateTimeBetween('-2 years', 'now');
         $finished = null;
@@ -35,7 +36,7 @@ class UserBookFactory extends Factory
             'rating' => $status === 'read' ? $this->faker->optional(0.8)->numberBetween(1, 5) : null,
             'review' => $status === 'read' ? $this->faker->optional(0.5)->paragraph() : null,
             'review_sentiment' => $status === 'read'
-                ? $this->faker->optional(0.7)->randomElement(['positive','neutral','negative'])
+                ? $this->faker->optional(0.7)->randomElement(['positive', 'neutral', 'negative'])
                 : null,
             'started_at' => $started?->format('Y-m-d'),
             'finished_at' => $finished?->format('Y-m-d'),

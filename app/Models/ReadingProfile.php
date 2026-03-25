@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\ReadingProfileFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReadingProfile extends Model
 {
-    /** @use HasFactory<\Database\Factories\ReadingProfileFactory> */
+    /** @use HasFactory<ReadingProfileFactory> */
     use HasFactory;
 
     protected $casts = [

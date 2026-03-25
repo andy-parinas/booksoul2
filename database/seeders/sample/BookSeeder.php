@@ -4,7 +4,6 @@ namespace Database\Seeders\sample;
 
 use App\Models\Book;
 use App\Models\Genre;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class BookSeeder extends Seeder

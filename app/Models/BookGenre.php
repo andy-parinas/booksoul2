@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Database\Factories\BookGenreFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class BookGenre extends Model
 {
-    /** @use HasFactory<\Database\Factories\BookGenreFactory> */
+    /** @use HasFactory<BookGenreFactory> */
     use HasFactory;
 }

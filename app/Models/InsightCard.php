@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\InsightCardFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class InsightCard extends Model
 {
-    /** @use HasFactory<\Database\Factories\InsightCardFactory> */
+    /** @use HasFactory<InsightCardFactory> */
     use HasFactory;
 
     protected $casts = [
@@ -16,7 +17,6 @@ class InsightCard extends Model
         'expires_at' => 'datetime',
         'created_at' => 'datetime',
     ];
-
 
     public function user(): BelongsTo
     {

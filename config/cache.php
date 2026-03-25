@@ -114,4 +114,17 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Serializable Classes
+    |--------------------------------------------------------------------------
+    |
+    | When unserializing objects from cache, only classes listed here will be
+    | allowed. This hardens against PHP deserialization gadget chain attacks
+    | if your `APP_KEY` is compromised. Set to `false` to disallow object
+    | unserialization by default, or provide an array of class names.
+    |
+    */
+    'serializable_classes' => env('CACHE_SERIALIZABLE_CLASSES', false),
+
 ];

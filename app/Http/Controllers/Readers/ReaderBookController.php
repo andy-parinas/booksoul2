@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Readers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class ReaderBookController extends Controller
@@ -30,7 +31,7 @@ class ReaderBookController extends Controller
             $query->where('user_books.status', $status);
         })->when(in_array($sortBy, $pivotFields), function ($query) use ($sortBy, $sortDirection) {
             $query->orderBy(
-                \DB::raw('(SELECT "'.$sortBy.'" FROM "user_books" WHERE "user_books"."book_id" = "books"."id" AND "user_books"."user_id" = '.Auth::id().')'),
+                DB::raw('(SELECT "'.$sortBy.'" FROM "user_books" WHERE "user_books"."book_id" = "books"."id" AND "user_books"."user_id" = '.Auth::id().')'),
                 $sortDirection
             );
         }, function ($query) use ($sortBy, $sortDirection) {

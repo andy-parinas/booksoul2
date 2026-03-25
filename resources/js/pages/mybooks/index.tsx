@@ -26,7 +26,9 @@ interface Props {
 export default function MyBooks({ userBooks, filters }: Props) {
     const [viewType, setViewType] = useState<'grid' | 'list'>('grid');
     const [selectedBook, setSelectedBook] = useState<UserBook | null>(null);
-    const [localBooks, setLocalBooks] = useState<UserBook[]>(userBooks.data ?? []);
+    const [localBooks, setLocalBooks] = useState<UserBook[]>(
+        userBooks.data ?? [],
+    );
     const [removePendingId, setRemovePendingId] = useState<number | null>(null);
 
     const applyFilter = useCallback(
@@ -134,14 +136,20 @@ export default function MyBooks({ userBooks, filters }: Props) {
 
                 <Pagination data={userBooks} />
 
-                <BookDrawer book={selectedBook} onClose={closeDrawer} onRemoveRequest={handleRemoveRequest} />
+                <BookDrawer
+                    book={selectedBook}
+                    onClose={closeDrawer}
+                    onRemoveRequest={handleRemoveRequest}
+                />
 
                 <ConfirmModal
                     open={removePendingId !== null}
                     title="Remove book"
                     message="Remove this book from your library? This cannot be undone."
                     confirmLabel="Remove"
-                    onConfirm={() => removePendingId && confirmRemove(removePendingId)}
+                    onConfirm={() =>
+                        removePendingId && confirmRemove(removePendingId)
+                    }
                     onCancel={cancelRemove}
                 />
             </main>

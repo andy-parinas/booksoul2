@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import Pagination from '@/components/app/pagination';
 import AppLayout from '@/layouts/app-layout';
 import BookGrid from '@/pages/mybooks/components/book-grid';
@@ -30,6 +30,10 @@ export default function MyBooks({ userBooks, filters }: Props) {
         userBooks.data ?? [],
     );
     const [removePendingId, setRemovePendingId] = useState<number | null>(null);
+
+    useEffect(() => {
+        setLocalBooks(userBooks.data ?? []);
+    }, [userBooks.data]);
 
     const applyFilter = useCallback(
         (params: Record<string, string>) => {

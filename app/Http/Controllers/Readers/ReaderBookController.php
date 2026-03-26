@@ -52,6 +52,6 @@ class ReaderBookController extends Controller
         // detach the pivot record between user and book
         $user->books()->detach($id);
 
-        return response()->json(['success' => true]);
+        return redirect()->route('readers.books.index')->with('success', 'Book removed.');
     }
 }

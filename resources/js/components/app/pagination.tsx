@@ -6,7 +6,7 @@ interface Props<T> {
 }
 
 export default function Pagination<T>({ data }: Props<T>) {
-    if (data.last_page <= 1){
+    if (data.last_page <= 1) {
         return null;
     }
 
@@ -25,15 +25,13 @@ export default function Pagination<T>({ data }: Props<T>) {
                     key={index}
                     onClick={() => handlePageClick(link.url)}
                     disabled={!link.url || link.active}
-                    className={`
-            px-3 py-1.5 text-xs font-mono rounded-lg transition-all
-            ${link.active
-                        ? "filter-btn active"
-                        : link.url
-                            ? "filter-btn text-dust hover:text-parch"
-                            : "text-dust/30 cursor-not-allowed"
-                    }
-          `}
+                    className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+                        link.active
+                            ? 'filter-btn active'
+                            : link.url
+                              ? 'filter-btn text-dust hover:text-parch'
+                              : 'cursor-not-allowed text-dust/30'
+                    } `}
                     dangerouslySetInnerHTML={{ __html: link.label }}
                 />
             ))}
